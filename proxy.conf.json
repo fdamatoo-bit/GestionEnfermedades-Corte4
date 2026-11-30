@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://gestion-enfermedades-api.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gestión de Enfermedades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div style="max-width: 420px; margin: 40px auto;">
+
+    <h1>Iniciar sesión</h1>
+    <p>Ingrese sus credenciales para continuar.</p>
+
+    <div style="margin-top: 25px;">
+      <label>Usuario</label>
+
+      <input
+        type="text"
+        [(ngModel)]="username"
+        placeholder="Usuario"
+        style="width:100%; padding:12px; margin-top:6px; margin-bottom:18px;"
+      >
+    </div>
+
+    <div>
+      <label>Contraseña</label>
+
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Contraseña"
+        style="width:100%; padding:12px; margin-top:6px; margin-bottom:22px;"
+      >
+    </div>
+
+    <button
+      (click)="iniciarSesion()"
+      style="width:100%; padding:14px; cursor:pointer;"
+    >
+      Iniciar sesión
+    </button>
+
+    <p
+      *ngIf="mensaje"
+      style="text-align:center; margin-top:15px;"
+    >
+      {{ mensaje }}
+    </p>
+
+    <p style="text-align:center; margin-top:20px;">
+      ¿Olvidaste tu contraseña?
+    </p>
+
+  </div>
+
+</ion-content>

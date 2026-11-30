@@ -1,0 +1,170 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Reportes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div style="max-width:900px; margin:25px auto;">
+
+    <h1>Reportes Parametrizados</h1>
+
+    <hr>
+
+    <h2>Reportes de Usuarios</h2>
+
+    <h3>1. Buscar por nombre</h3>
+
+    <input
+      name="nombreUsuario"
+      [(ngModel)]="nombreUsuario"
+      placeholder="Nombre o parte del nombre"
+      style="width:100%; padding:10px; margin:5px 0 10px 0;"
+    >
+
+    <button
+      (click)="buscarUsuariosPorNombre()"
+      style="padding:10px 20px;"
+    >
+      Consultar por nombre
+    </button>
+
+    <h3 style="margin-top:25px;">
+      2. Buscar por email
+    </h3>
+
+    <input
+      name="emailUsuario"
+      [(ngModel)]="emailUsuario"
+      placeholder="Correo o parte del correo"
+      style="width:100%; padding:10px; margin:5px 0 10px 0;"
+    >
+
+    <button
+      (click)="buscarUsuariosPorEmail()"
+      style="padding:10px 20px;"
+    >
+      Consultar por email
+    </button>
+
+    <p *ngIf="mensajeUsuarios">
+      <strong>{{ mensajeUsuarios }}</strong>
+    </p>
+
+    <div *ngIf="usuariosResultado.length > 0">
+
+      <h3>{{ tituloUsuarios }}</h3>
+
+      <div
+        *ngFor="let usuario of usuariosResultado"
+        style="
+          border:1px solid #ccc;
+          border-radius:8px;
+          padding:15px;
+          margin-bottom:10px;
+        "
+      >
+        <strong>{{ usuario.username }}</strong>
+
+        <p>
+          Nombre: {{ usuario.nombre }}
+        </p>
+
+        <p>
+          Email: {{ usuario.email }}
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr style="margin:40px 0;">
+
+    <h2>Reportes de Enfermedades</h2>
+
+    <h3>1. Buscar por nivel de gravedad</h3>
+
+    <select
+      name="gravedad"
+      [(ngModel)]="gravedad"
+      style="width:100%; padding:10px; margin:5px 0 10px 0;"
+    >
+      <option value="Leve">Leve</option>
+      <option value="Moderada">Moderada</option>
+      <option value="Grave">Grave</option>
+      <option value="Critica">Crítica</option>
+    </select>
+
+    <button
+      (click)="buscarPorGravedad()"
+      style="padding:10px 20px;"
+    >
+      Consultar por gravedad
+    </button>
+
+    <h3 style="margin-top:25px;">
+      2. Buscar por contagiosa
+    </h3>
+
+    <select
+      name="contagiosa"
+      [(ngModel)]="contagiosa"
+      style="width:100%; padding:10px; margin:5px 0 10px 0;"
+    >
+      <option [ngValue]="true">
+        Sí
+      </option>
+
+      <option [ngValue]="false">
+        No
+      </option>
+    </select>
+
+    <button
+      (click)="buscarPorContagiosa()"
+      style="padding:10px 20px;"
+    >
+      Consultar por contagio
+    </button>
+
+    <p *ngIf="mensajeEnfermedades">
+      <strong>{{ mensajeEnfermedades }}</strong>
+    </p>
+
+    <div *ngIf="enfermedadesResultado.length > 0">
+
+      <h3>{{ tituloEnfermedades }}</h3>
+
+      <div
+        *ngFor="let enfermedad of enfermedadesResultado"
+        style="
+          border:1px solid #ccc;
+          border-radius:8px;
+          padding:15px;
+          margin-bottom:10px;
+        "
+      >
+
+        <strong>
+          {{ enfermedad.id }} -
+          {{ enfermedad.nombre }}
+        </strong>
+
+        <p>
+          Gravedad:
+          {{ enfermedad.nivelGravedad }}
+        </p>
+
+        <p>
+          Contagiosa:
+          {{ enfermedad.esContagiosa ? 'Sí' : 'No' }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

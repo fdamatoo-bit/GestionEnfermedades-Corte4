@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Usuarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div style="max-width:850px; margin:25px auto;">
+
+    <h1>Gestión de Usuarios</h1>
+
+    <h2>
+      {{ editandoUsername ? 'Editar usuario' : 'Registrar usuario' }}
+    </h2>
+
+    <label>Usuario</label>
+
+    <input
+      name="username"
+      [(ngModel)]="formulario.username"
+      placeholder="Usuario"
+      [disabled]="editandoUsername !== null"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+
+    <label>Contraseña</label>
+
+    <input
+      name="password"
+      type="password"
+      [(ngModel)]="formulario.password"
+      placeholder="Contraseña"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+
+    <label>Nombre</label>
+
+    <input
+      name="nombre"
+      [(ngModel)]="formulario.nombre"
+      placeholder="Nombre completo"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+
+    <label>Correo electrónico</label>
+
+    <input
+      name="email"
+      type="email"
+      [(ngModel)]="formulario.email"
+      placeholder="Correo electrónico"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+
+    <button
+      (click)="guardar()"
+      style="padding:12px 25px; margin-right:10px;"
+    >
+      {{ editandoUsername ? 'Actualizar' : 'Registrar' }}
+    </button>
+
+    <button
+      *ngIf="editandoUsername"
+      (click)="limpiar()"
+      style="padding:12px 25px;"
+    >
+      Cancelar
+    </button>
+
+    <p *ngIf="mensaje">
+      <strong>{{ mensaje }}</strong>
+    </p>
+
+    <hr style="margin:30px 0;">
+
+    <h2>Usuarios registrados</h2>
+
+    <div
+      *ngFor="let usuario of usuarios"
+      style="
+        border:1px solid #ccc;
+        padding:18px;
+        margin-bottom:15px;
+        border-radius:8px;
+      "
+    >
+
+      <h2>{{ usuario.username }}</h2>
+
+      <p>
+        <strong>Nombre:</strong>
+        {{ usuario.nombre }}
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        {{ usuario.email }}
+      </p>
+
+      <button
+        (click)="editar(usuario)"
+        style="padding:8px 18px; margin-right:10px;"
+      >
+        Editar
+      </button>
+
+      <button
+        (click)="eliminar(usuario.username)"
+        style="padding:8px 18px;"
+      >
+        Eliminar
+      </button>
+
+    </div>
+
+  </div>
+
+</ion-content>

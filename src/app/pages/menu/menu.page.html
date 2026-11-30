@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gestión de Enfermedades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div style="max-width: 500px; margin: 30px auto;">
+
+    <h1>Menú principal</h1>
+    <p>Seleccione una opción.</p>
+
+    <a routerLink="/usuarios" style="text-decoration:none;">
+      <button style="width:100%; padding:15px; margin:8px 0;">
+        Usuarios
+      </button>
+    </a>
+
+    <a routerLink="/enfermedades" style="text-decoration:none;">
+      <button style="width:100%; padding:15px; margin:8px 0;">
+        Enfermedades
+      </button>
+    </a>
+
+    <a routerLink="/reportes" style="text-decoration:none;">
+      <button style="width:100%; padding:15px; margin:8px 0;">
+        Reportes
+      </button>
+    </a>
+
+    <a routerLink="/recuperar-clave" style="text-decoration:none;">
+      <button style="width:100%; padding:15px; margin:8px 0;">
+        Recuperar contraseña
+      </button>
+    </a>
+
+    <button
+      (click)="cerrarSesion()"
+      style="width:100%; padding:15px; margin-top:25px;"
+    >
+      Cerrar sesión
+    </button>
+
+  </div>
+
+</ion-content>

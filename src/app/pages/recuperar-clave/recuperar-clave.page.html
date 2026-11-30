@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Recuperar contraseña
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div
+    style="
+      max-width:500px;
+      margin:40px auto;
+    "
+  >
+
+    <h1>
+      Recuperar contraseña
+    </h1>
+
+    <p>
+      Ingrese el correo electrónico
+      registrado en su cuenta.
+    </p>
+
+    <label>
+      Correo electrónico
+    </label>
+
+    <input
+      name="email"
+      type="email"
+      [(ngModel)]="email"
+      placeholder="Correo electrónico"
+      style="
+        width:100%;
+        padding:12px;
+        margin:8px 0 20px 0;
+      "
+    >
+
+    <button
+      (click)="recuperar()"
+      [disabled]="enviando"
+      style="
+        width:100%;
+        padding:14px;
+      "
+    >
+      {{
+        enviando
+          ? 'Enviando...'
+          : 'Enviar recordatorio'
+      }}
+    </button>
+
+    <p
+      *ngIf="mensaje"
+      style="
+        margin-top:20px;
+        text-align:center;
+      "
+    >
+      <strong>
+        {{ mensaje }}
+      </strong>
+    </p>
+
+    <p
+      style="
+        margin-top:25px;
+        text-align:center;
+      "
+    >
+      <a routerLink="/login">
+        Volver al inicio de sesión
+      </a>
+    </p>
+
+  </div>
+
+</ion-content>

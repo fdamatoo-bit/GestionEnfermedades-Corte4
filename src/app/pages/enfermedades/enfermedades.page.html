@@ -1,0 +1,189 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Enfermedades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div style="max-width: 850px; margin: 25px auto;">
+
+    <h1>Gestión de Enfermedades</h1>
+
+    <h2>
+      {{ editandoId ? 'Editar enfermedad' : 'Registrar enfermedad' }}
+    </h2>
+
+    <label>Nombre</label>
+
+    <input
+      name="nombre"
+      [(ngModel)]="formulario.nombre"
+      placeholder="Nombre"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+
+    <label>Nombre científico</label>
+
+    <input
+      name="nombreCientifico"
+      [(ngModel)]="formulario.nombreCientifico"
+      placeholder="Nombre científico"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+
+    <label>Nivel de gravedad</label>
+
+    <select
+      name="nivelGravedad"
+      [(ngModel)]="formulario.nivelGravedad"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    >
+      <option value="Leve">Leve</option>
+      <option value="Moderada">Moderada</option>
+      <option value="Grave">Grave</option>
+      <option value="Critica">Crítica</option>
+    </select>
+
+    <label>Síntomas</label>
+
+    <textarea
+      name="sintomas"
+      [(ngModel)]="formulario.sintomas"
+      placeholder="Síntomas"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    ></textarea>
+
+    <label>Medicamentos</label>
+
+    <textarea
+      name="medicamentos"
+      [(ngModel)]="formulario.medicamentos"
+      placeholder="Medicamentos"
+      style="width:100%; padding:10px; margin:5px 0 15px 0;"
+    ></textarea>
+
+    <p>
+      <label>
+        <input
+          name="esContagiosa"
+          type="checkbox"
+          [(ngModel)]="formulario.esContagiosa"
+        >
+        Es contagiosa
+      </label>
+    </p>
+
+    <p>
+      <label>
+        <input
+          name="esCubiertaPorPost"
+          type="checkbox"
+          [(ngModel)]="formulario.esCubiertaPorPost"
+        >
+        Cubierta por POS
+      </label>
+    </p>
+
+    <p>
+      <label>
+        <input
+          name="requiereIncapacidad"
+          type="checkbox"
+          [(ngModel)]="formulario.requiereIncapacidad"
+        >
+        Requiere incapacidad
+      </label>
+    </p>
+
+    <button
+      (click)="guardar()"
+      style="padding:12px 25px; margin-right:10px;"
+    >
+      {{ editandoId ? 'Actualizar' : 'Registrar' }}
+    </button>
+
+    <button
+      *ngIf="editandoId"
+      (click)="limpiar()"
+      style="padding:12px 25px;"
+    >
+      Cancelar
+    </button>
+
+    <p *ngIf="mensaje">
+      <strong>{{ mensaje }}</strong>
+    </p>
+
+    <hr style="margin:30px 0;">
+
+    <h2>Enfermedades registradas</h2>
+
+    <div
+      *ngFor="let enfermedad of enfermedades"
+      style="
+        border:1px solid #ccc;
+        padding:18px;
+        margin-bottom:15px;
+        border-radius:8px;
+      "
+    >
+
+      <h2>
+        {{ enfermedad.id }} - {{ enfermedad.nombre }}
+      </h2>
+
+      <p>
+        <strong>Nombre científico:</strong>
+        {{ enfermedad.nombreCientifico }}
+      </p>
+
+      <p>
+        <strong>Gravedad:</strong>
+        {{ enfermedad.nivelGravedad }}
+      </p>
+
+      <p>
+        <strong>Síntomas:</strong>
+        {{ enfermedad.sintomas }}
+      </p>
+
+      <p>
+        <strong>Medicamentos:</strong>
+        {{ enfermedad.medicamentos }}
+      </p>
+
+      <p>
+        <strong>Contagiosa:</strong>
+        {{ enfermedad.esContagiosa ? 'Sí' : 'No' }}
+      </p>
+
+      <p>
+        <strong>Cubierta POS:</strong>
+        {{ enfermedad.esCubiertaPorPost ? 'Sí' : 'No' }}
+      </p>
+
+      <p>
+        <strong>Requiere incapacidad:</strong>
+        {{ enfermedad.requiereIncapacidad ? 'Sí' : 'No' }}
+      </p>
+
+      <button
+        (click)="editar(enfermedad)"
+        style="padding:8px 18px; margin-right:10px;"
+      >
+        Editar
+      </button>
+
+      <button
+        (click)="eliminar(enfermedad.id)"
+        style="padding:8px 18px;"
+      >
+        Eliminar
+      </button>
+
+    </div>
+
+  </div>
+
+</ion-content>
