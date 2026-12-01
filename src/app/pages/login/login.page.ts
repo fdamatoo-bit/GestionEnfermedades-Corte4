@@ -1,13 +1,18 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
 import {
   IonContent,
   IonHeader,
   IonTitle,
-  IonToolbar,
+  IonToolbar
 } from '@ionic/angular';
-import { Router } from '@angular/router';
+
+import {
+  Router,
+  RouterLink
+} from '@angular/router';
 
 import { Api } from '../../services/api';
 
@@ -21,7 +26,8 @@ import { Api } from '../../services/api';
     IonTitle,
     IonToolbar,
     CommonModule,
-    FormsModule
+    FormsModule,
+    RouterLink
   ],
 })
 export class LoginPage {
@@ -36,17 +42,37 @@ export class LoginPage {
   ) {}
 
   iniciarSesion() {
+
+    if (!this.username || !this.password) {
+      this.mensaje = 'Ingrese usuario y contraseña.';
+      return;
+    }
+
     this.mensaje = 'Validando...';
 
-    this.api.login(this.username, this.password).subscribe({
+    this.api.login(
+      this.username,
+      this.password
+    ).subscribe({
+
       next: (respuesta) => {
-        localStorage.setItem('token', respuesta.token);
+
+        localStorage.setItem(
+          'token',
+          respuesta.token
+        );
+
         this.mensaje = '';
+
         this.router.navigate(['/menu']);
       },
+
       error: (error) => {
+
         console.error(error);
-        this.mensaje = 'Usuario o contraseña incorrectos';
+
+        this.mensaje =
+          'Usuario o contraseña incorrectos';
       }
     });
   }
