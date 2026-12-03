@@ -1,22 +1,40 @@
-\# Gestión de Enfermedades - Corte 4
+\# Gestión de Enfermedades — Corte 4
 
 
 
-Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicaciones Móviles\*\*.
+Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicaciones Móviles\*\* de la Universidad de Cartagena.
 
 
 
-\## Datos del estudiante
+\## Información del estudiante
 
 
 
-\*\*Nombre:\*\* Fabrizio Antonio D'Amato Osorio  
+| Dato | Información |
 
-\*\*Código:\*\* 7502310019  
+|---|---|
 
-\*\*Correo institucional:\*\* fdamatoo@unicartagena.edu.co  
+| \*\*Estudiante\*\* | Fabrizio Antonio D'Amato Osorio |
 
-\*\*Ejercicio:\*\* 9 - Gestión de Enfermedades
+| \*\*Código\*\* | 7502310019 |
+
+| \*\*Correo institucional\*\* | fdamatoo@unicartagena.edu.co |
+
+| \*\*Ejercicio\*\* | 9 — Gestión de Enfermedades |
+
+| \*\*Actividad\*\* | Corte 4 |
+
+
+
+\## Descripción
+
+
+
+\*\*Gestión de Enfermedades\*\* es una aplicación móvil desarrollada con \*\*Ionic y Angular\*\*, empaquetada para Android mediante \*\*Capacitor\*\*.
+
+
+
+La aplicación consume una \*\*API REST desarrollada con Spring Boot\*\* y utiliza una base de datos \*\*PostgreSQL alojada en Render\*\*, permitiendo gestionar usuarios y enfermedades desde una aplicación Android.
 
 
 
@@ -28,7 +46,11 @@ Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicacione
 
 \- Angular
 
+\- TypeScript
+
 \- Capacitor
+
+\- Android
 
 \- Spring Boot
 
@@ -36,7 +58,9 @@ Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicacione
 
 \- Render
 
-\- Android
+\- Git
+
+\- GitHub
 
 
 
@@ -44,7 +68,7 @@ Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicacione
 
 
 
-La aplicación permite:
+La aplicación incluye:
 
 
 
@@ -58,23 +82,21 @@ La aplicación permite:
 
 \- Consulta de enfermedades por nivel de gravedad.
 
-\- Consulta de enfermedades según si son contagiosas.
+\- Consulta de enfermedades según su condición de contagio.
 
 \- Consulta de usuarios por nombre.
 
 \- Consulta de usuarios por correo electrónico.
 
-\- Conexión con una base de datos PostgreSQL alojada en Internet.
+\- Comunicación con API REST.
+
+\- Persistencia de información en PostgreSQL.
 
 \- Ejecución como aplicación Android mediante Capacitor.
 
 
 
-\## Estructura principal
-
-
-
-La aplicación maneja las entidades:
+\## Entidades principales
 
 
 
@@ -82,13 +104,17 @@ La aplicación maneja las entidades:
 
 
 
-\- username
+La entidad Usuario contiene los siguientes campos:
 
-\- password
 
-\- nombre
 
-\- email
+\- `username`
+
+\- `password`
+
+\- `nombre`
+
+\- `email`
 
 
 
@@ -96,23 +122,51 @@ La aplicación maneja las entidades:
 
 
 
-\- id
+La entidad Enfermedad contiene:
 
-\- nombre
 
-\- nombre científico
 
-\- nivel de gravedad
+\- `id`
 
-\- síntomas
+\- `nombre`
 
-\- medicamentos
+\- `nombreCientifico`
 
-\- es contagiosa
+\- `nivelGravedad`
 
-\- cubierta por POS
+\- `sintomas`
 
-\- requiere incapacidad
+\- `medicamentos`
+
+\- `esContagiosa`
+
+\- `esCubiertaPorPost`
+
+\- `requiereIncapacidad`
+
+
+
+\## Reportes parametrizados
+
+
+
+\### Enfermedades
+
+
+
+1\. Consulta por nivel de gravedad.
+
+2\. Consulta según si la enfermedad es contagiosa.
+
+
+
+\### Usuarios
+
+
+
+1\. Consulta por nombre.
+
+2\. Consulta por correo electrónico.
 
 
 
@@ -120,7 +174,7 @@ La aplicación maneja las entidades:
 
 
 
-Instalar las dependencias:
+\### 1. Instalar dependencias
 
 
 
@@ -132,7 +186,7 @@ npm install
 
 
 
-Ejecutar la aplicación en desarrollo:
+\### 2. Ejecutar en modo desarrollo
 
 
 
@@ -144,7 +198,7 @@ ionic serve -- --proxy-config proxy.conf.json
 
 
 
-Generar la aplicación web:
+\### 3. Generar la aplicación web
 
 
 
@@ -156,7 +210,7 @@ ionic build
 
 
 
-Sincronizar el proyecto Android:
+\### 4. Sincronizar con Android
 
 
 
@@ -168,7 +222,7 @@ npx cap sync android
 
 
 
-Abrir el proyecto Android:
+\### 5. Abrir el proyecto Android
 
 
 
@@ -180,11 +234,11 @@ npx cap open android
 
 
 
-\## APK
+\## APK Android
 
 
 
-El APK generado para Android se encuentra en:
+El APK instalable correspondiente al Corte 4 se encuentra disponible dentro del repositorio en:
 
 
 
@@ -196,17 +250,83 @@ apk/GestionEnfermedades-Corte4.apk
 
 
 
-\## Backend
+El APK fue generado mediante Capacitor y probado en un dispositivo Android.
 
 
 
-La aplicación consume una API REST desarrollada con Spring Boot y utiliza PostgreSQL como sistema de base de datos, desplegados en Render.
+\## Arquitectura
 
 
 
-\## Repositorio
+La solución está compuesta por:
 
 
 
-Este repositorio contiene el código fuente del Corte 4, el proyecto Android generado mediante Capacitor y el APK instalable.
+\*\*Aplicación móvil Ionic/Angular\*\*  
+
+↓  
+
+\*\*API REST Spring Boot\*\*  
+
+↓  
+
+\*\*Base de datos PostgreSQL en Render\*\*
+
+
+
+La aplicación móvil realiza las operaciones de autenticación, gestión y consulta mediante peticiones HTTP a la API desplegada en Internet.
+
+
+
+\## Estructura del repositorio
+
+
+
+```text
+
+GestionEnfermedades-Corte4/
+
+├── android/
+
+├── apk/
+
+│   └── GestionEnfermedades-Corte4.apk
+
+├── src/
+
+├── capacitor.config.ts
+
+├── ionic.config.json
+
+├── package.json
+
+├── proxy.conf.json
+
+└── README.md
+
+```
+
+
+
+\## Estado del proyecto
+
+
+
+\*\*Corte 4 finalizado.\*\*
+
+
+
+La aplicación fue compilada para Android y se verificaron las funcionalidades de autenticación, gestión de usuarios, gestión de enfermedades, reportes parametrizados y recuperación de contraseña.
+
+
+
+\---
+
+
+
+\*\*Fabrizio Antonio D'Amato Osorio\*\*  
+
+Ingeniería de Software  
+
+Universidad de Cartagena
 
