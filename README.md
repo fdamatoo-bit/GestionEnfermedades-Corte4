@@ -8,20 +8,12 @@ Aplicación móvil desarrollada para la asignatura **Desarrollo de Aplicaciones 
 
 ## Información del estudiante
 
-
-
 | Dato | Información |
-
 |---|---|
-
 | **Estudiante** | Fabrizio Antonio D'Amato Osorio |
-
 | **Código** | 7502310019 |
-
 | **Correo institucional** | fdamatoo@unicartagena.edu.co |
-
 | **Ejercicio** | 9 — Gestión de Enfermedades |
-
 | **Actividad** | Corte 4 |
 
 
