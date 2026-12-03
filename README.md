@@ -1,12 +1,12 @@
-\# Gestión de Enfermedades — Corte 4
+# Gestión de Enfermedades — Corte 4
 
 
 
-Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicaciones Móviles\*\* de la Universidad de Cartagena.
+Aplicación móvil desarrollada para la asignatura **Desarrollo de Aplicaciones Móviles** de la Universidad de Cartagena.
 
 
 
-\## Información del estudiante
+## Información del estudiante
 
 
 
@@ -14,57 +14,57 @@ Aplicación móvil desarrollada para la asignatura \*\*Desarrollo de Aplicacione
 
 |---|---|
 
-| \*\*Estudiante\*\* | Fabrizio Antonio D'Amato Osorio |
+| **Estudiante** | Fabrizio Antonio D'Amato Osorio |
 
-| \*\*Código\*\* | 7502310019 |
+| **Código** | 7502310019 |
 
-| \*\*Correo institucional\*\* | fdamatoo@unicartagena.edu.co |
+| **Correo institucional** | fdamatoo@unicartagena.edu.co |
 
-| \*\*Ejercicio\*\* | 9 — Gestión de Enfermedades |
+| **Ejercicio** | 9 — Gestión de Enfermedades |
 
-| \*\*Actividad\*\* | Corte 4 |
-
-
-
-\## Descripción
+| **Actividad** | Corte 4 |
 
 
 
-\*\*Gestión de Enfermedades\*\* es una aplicación móvil desarrollada con \*\*Ionic y Angular\*\*, empaquetada para Android mediante \*\*Capacitor\*\*.
+## Descripción
 
 
 
-La aplicación consume una \*\*API REST desarrollada con Spring Boot\*\* y utiliza una base de datos \*\*PostgreSQL alojada en Render\*\*, permitiendo gestionar usuarios y enfermedades desde una aplicación Android.
+**Gestión de Enfermedades** es una aplicación móvil desarrollada con **Ionic y Angular**, empaquetada para Android mediante **Capacitor**.
 
 
 
-\## Tecnologías utilizadas
+La aplicación consume una **API REST desarrollada con Spring Boot** y utiliza una base de datos **PostgreSQL alojada en Render**, permitiendo gestionar usuarios y enfermedades desde una aplicación Android.
 
 
 
-\- Ionic
-
-\- Angular
-
-\- TypeScript
-
-\- Capacitor
-
-\- Android
-
-\- Spring Boot
-
-\- PostgreSQL
-
-\- Render
-
-\- Git
-
-\- GitHub
+## Tecnologías utilizadas
 
 
 
-\## Funcionalidades
+- Ionic
+
+- Angular
+
+- TypeScript
+
+- Capacitor
+
+- Android
+
+- Spring Boot
+
+- PostgreSQL
+
+- Render
+
+- Git
+
+- GitHub
+
+
+
+## Funcionalidades
 
 
 
@@ -72,35 +72,35 @@ La aplicación incluye:
 
 
 
-\- Inicio de sesión de usuarios.
+- Inicio de sesión de usuarios.
 
-\- Recuperación de contraseña mediante correo electrónico.
+- Recuperación de contraseña mediante correo electrónico.
 
-\- CRUD de usuarios.
+- CRUD de usuarios.
 
-\- CRUD de enfermedades.
+- CRUD de enfermedades.
 
-\- Consulta de enfermedades por nivel de gravedad.
+- Consulta de enfermedades por nivel de gravedad.
 
-\- Consulta de enfermedades según su condición de contagio.
+- Consulta de enfermedades según su condición de contagio.
 
-\- Consulta de usuarios por nombre.
+- Consulta de usuarios por nombre.
 
-\- Consulta de usuarios por correo electrónico.
+- Consulta de usuarios por correo electrónico.
 
-\- Comunicación con API REST.
+- Comunicación con API REST.
 
-\- Persistencia de información en PostgreSQL.
+- Persistencia de información en PostgreSQL.
 
-\- Ejecución como aplicación Android mediante Capacitor.
-
-
-
-\## Entidades principales
+- Ejecución como aplicación Android mediante Capacitor.
 
 
 
-\### Usuario
+## Entidades principales
+
+
+
+### Usuario
 
 
 
@@ -108,17 +108,17 @@ La entidad Usuario contiene los siguientes campos:
 
 
 
-\- `username`
+- `username`
 
-\- `password`
+- `password`
 
-\- `nombre`
+- `nombre`
 
-\- `email`
+- `email`
 
 
 
-\### Enfermedad
+### Enfermedad
 
 
 
@@ -126,55 +126,55 @@ La entidad Enfermedad contiene:
 
 
 
-\- `id`
+- `id`
 
-\- `nombre`
+- `nombre`
 
-\- `nombreCientifico`
+- `nombreCientifico`
 
-\- `nivelGravedad`
+- `nivelGravedad`
 
-\- `sintomas`
+- `sintomas`
 
-\- `medicamentos`
+- `medicamentos`
 
-\- `esContagiosa`
+- `esContagiosa`
 
-\- `esCubiertaPorPost`
+- `esCubiertaPorPost`
 
-\- `requiereIncapacidad`
-
-
-
-\## Reportes parametrizados
+- `requiereIncapacidad`
 
 
 
-\### Enfermedades
+## Reportes parametrizados
 
 
 
-1\. Consulta por nivel de gravedad.
-
-2\. Consulta según si la enfermedad es contagiosa.
+### Enfermedades
 
 
 
-\### Usuarios
+1. Consulta por nivel de gravedad.
+
+2. Consulta según si la enfermedad es contagiosa.
 
 
 
-1\. Consulta por nombre.
-
-2\. Consulta por correo electrónico.
+### Usuarios
 
 
 
-\## Ejecución del proyecto
+1. Consulta por nombre.
+
+2. Consulta por correo electrónico.
 
 
 
-\### 1. Instalar dependencias
+## Ejecución del proyecto
+
+
+
+### 1. Instalar dependencias
 
 
 
@@ -186,7 +186,7 @@ npm install
 
 
 
-\### 2. Ejecutar en modo desarrollo
+### 2. Ejecutar en modo desarrollo
 
 
 
@@ -198,7 +198,7 @@ ionic serve -- --proxy-config proxy.conf.json
 
 
 
-\### 3. Generar la aplicación web
+### 3. Generar la aplicación web
 
 
 
@@ -210,7 +210,7 @@ ionic build
 
 
 
-\### 4. Sincronizar con Android
+### 4. Sincronizar con Android
 
 
 
@@ -222,7 +222,7 @@ npx cap sync android
 
 
 
-\### 5. Abrir el proyecto Android
+### 5. Abrir el proyecto Android
 
 
 
@@ -234,7 +234,7 @@ npx cap open android
 
 
 
-\## APK Android
+## APK Android
 
 
 
@@ -254,7 +254,7 @@ El APK fue generado mediante Capacitor y probado en un dispositivo Android.
 
 
 
-\## Arquitectura
+## Arquitectura
 
 
 
@@ -262,15 +262,15 @@ La solución está compuesta por:
 
 
 
-\*\*Aplicación móvil Ionic/Angular\*\*  
+**Aplicación móvil Ionic/Angular**  
 
 ↓  
 
-\*\*API REST Spring Boot\*\*  
+**API REST Spring Boot**  
 
 ↓  
 
-\*\*Base de datos PostgreSQL en Render\*\*
+**Base de datos PostgreSQL en Render**
 
 
 
@@ -278,7 +278,7 @@ La aplicación móvil realiza las operaciones de autenticación, gestión y cons
 
 
 
-\## Estructura del repositorio
+## Estructura del repositorio
 
 
 
@@ -308,11 +308,11 @@ GestionEnfermedades-Corte4/
 
 
 
-\## Estado del proyecto
+## Estado del proyecto
 
 
 
-\*\*Corte 4 finalizado.\*\*
+**Corte 4 finalizado.**
 
 
 
@@ -320,13 +320,14 @@ La aplicación fue compilada para Android y se verificaron las funcionalidades d
 
 
 
-\---
+---
 
 
 
-\*\*Fabrizio Antonio D'Amato Osorio\*\*  
+**Fabrizio Antonio D'Amato Osorio**  
 
 Ingeniería de Software  
 
 Universidad de Cartagena
+
 
