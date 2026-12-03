@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Capacitor } from '@capacitor/core';
 
 interface LoginResponse {
   token: string;
@@ -30,7 +31,9 @@ export interface Enfermedad {
 })
 export class Api {
 
-  private readonly baseUrl = '';
+  private readonly baseUrl =  Capacitor.isNativePlatform()
+  ? 'https://gestion-enfermedades-api.onrender.com'
+  : '';
 
   constructor(private http: HttpClient) {}
 
